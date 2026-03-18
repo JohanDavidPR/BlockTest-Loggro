@@ -10,28 +10,31 @@ public class BlocksControl {
 
     public boolean canGetWordInBlock(String word) {
         String wordUpper = word.toUpperCase();
-        return validateWordBlocks(wordUpper);
+        boolean[] blocksUsed = new boolean[blocks.length];
+        return validateWordBlocks(wordUpper, 0, blocksUsed);
     }
 
-    private boolean validateWordBlocks(String word) {
-        boolean[] blocksUsed = new boolean[blocks.length];
+    private boolean validateWordBlocks(String word, int index, boolean[] blocksUsed) {
 
-        for(char letter : word.toCharArray()) {
-            boolean found = false;
-
-            for (int i = 0; i < blocks.length; i++) {
-                if(!blocksUsed[i] && blocks[i].indexOf(letter) != -1) {
-                    blocksUsed[i] = true;
-                    found = true;
-                    break;
-                }
-            }
-
-            if(!found) return false;
-
+        if (index == word.length()) {
+            return true;
         }
 
-        return true;
+        char letter = word.charAt(index);
+
+        for (int i = 0; i < blocks.length; i++) {
+            if (!blocksUsed[i] && blocks[i].indexOf(letter) != -1) {
+                blocksUsed[i] = true;
+
+                if (validateWordBlocks(word, index + 1, blocksUsed)) {
+                    return true;
+                }
+
+                blocksUsed[i] = false;
+            }
+        }
+
+        return false;
     }
 
 }
