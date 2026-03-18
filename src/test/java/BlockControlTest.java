@@ -7,7 +7,7 @@ public class BlockControlTest {
 
     private String[] blocks = {
             "BO","XK","DQ","CP","NA","GT","RE","TG","QD","FS",
-            "JW","HU","VI","AN","OB","ER","FS","LY","PC","ZM"
+            "JW","HU","VI","AT","OB","ER","FS","LY","PC","ZM"
     };
 
     @Test
@@ -19,5 +19,6 @@ public class BlockControlTest {
         Assertions.assertFalse(blocksControl.canGetWordInBlock("JW"));
         Assertions.assertTrue(blocksControl.canGetWordInBlock("XYZ"));
         Assertions.assertTrue(blocksControl.canGetWordInBlock("LIBRO"));
+        Assertions.assertTrue(blocksControl.canGetWordInBlock(("ARLEQUIN")));
     }
 }

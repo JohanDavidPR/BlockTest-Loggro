@@ -9,7 +9,7 @@ public class Main {
 
         String[] blocks = {
                 "BO","XK","DQ","CP","NA","GT","RE","TG","QD","FS",
-                "JW","HU","VI","AN","OB","ER","FS","LY","PC","ZM"
+                "JW","HU","VI","AT","OB","ER","FS","LY","PC","ZM"
         };
 
         String[] casesWords = {
