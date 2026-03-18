@@ -18,7 +18,7 @@ public class Main {
 
         BlocksControl blocksControl = new BlocksControl(blocks);
 
-        for (String caseWord : casesWords) System.out.println(String.format("Case %s Result: %s", caseWord, blocksControl.canGetWord(caseWord)));
+        for (String caseWord : casesWords) System.out.println(String.format("Case %s Result: %s", caseWord, blocksControl.canGetWordInBlock(caseWord)));
 
     }
 }

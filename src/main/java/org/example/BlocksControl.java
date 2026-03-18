@@ -8,7 +8,7 @@ public class BlocksControl {
         this.blocks = _blocks;
     }
 
-    public boolean canGetWord(String word) {
+    public boolean canGetWordInBlock(String word) {
         String wordUpper = word.toUpperCase();
         return validateWordBlocks(wordUpper);
     }
